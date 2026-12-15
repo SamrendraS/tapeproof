@@ -45,9 +45,13 @@ The scanner groups swaps by sender, ranks senders by purchases plus sales and co
 3. Remove each consecutive group of ten swaps in turn and recompute rankings. The RSS feed requires a material top-three reversal in the same direction across at least two windows and 90% of these removal tests.
 4. For top-three reversals, shuffle sender labels 499 times while preserving trade amounts, sides and each sender’s swap count. Count equally large or larger opposite residuals. This comparison helps identify the effect of a few big trades. It is descriptive and does not establish statistical significance.
 
-In the included sample eight pools changed sign. Four cleared the size threshold. One qualified for RSS. The feed suppresses overlapping alerts for the same pool and direction. The default list favours reversals that persist across checks and have a usable SOL comparison. It is a list of reporting leads, not an investment ranking.
+In the included sample eight pools changed sign. Four cleared the size threshold. One qualified for RSS. The feed suppresses overlapping alerts for the same pool and direction. When a newer sample from the same pool no longer qualifies, the feed publishes a follow-up. Missing data alone never triggers a reversal notice. The app links the earlier and later readings and flags overlap. The default list favours reversals that persist across checks and have a usable SOL comparison. It is a list of reporting leads, not an investment ranking.
 
 ![Window checks and matched SOL comparison](docs/proof.jpg)
+
+## A real follow-up
+
+The next cloud scan at 09:44 UTC on 15 December returned $6,161 of net buying and $2,583 of net buying after the same exclusion. The reversal had disappeared. The windows overlap, so the two readings cannot be treated as independent observations. [Original scan](https://samrendras.github.io/tapeproof/#1797326950/4KfHWqcSJWsrTq19FLzFYm3cGN4oASAj7ZCiUoFx16KS/3) · [Follow-up](https://samrendras.github.io/tapeproof/#1797327894/4KfHWqcSJWsrTq19FLzFYm3cGN4oASAj7ZCiUoFx16KS/3)
 
 ## Publishing and retention
 

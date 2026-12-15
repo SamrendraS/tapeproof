@@ -23,8 +23,11 @@ jobs:
       - name: Publish the verified sample on first push
         if: github.event_name == 'push' && github.event.created == true
         run: python3 -B publish.py
+      - name: Preserve the live archive on presentation updates
+        if: github.event_name == 'push' && github.event.created != true
+        run: python3 -B publish.py --restore
       - name: Refresh from public sources and carry the evidence archive forward
-        if: github.event_name != 'push' || github.event.created != true
+        if: github.event_name != 'push'
         run: python3 -B publish.py --restore --live
       - uses: actions/upload-pages-artifact@v4
         with:

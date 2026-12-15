@@ -79,4 +79,22 @@ class Checks(unittest.TestCase):
             self.assertEqual(len(ET.parse(out/'feed.xml').findall('./channel/item')),1)
             self.assertTrue((out/'history/1797326950.json').exists())
             self.assertIn('−$1,315',(out/'feed.xml').read_text())
+
+class Followup(unittest.TestCase):
+    def test_updated_tape_closes_one_alert(self):
+        from publish import tracks
+        import copy
+        p=copy.deepcopy(POOL)
+        p['last']+=100
+        p['checks']['3'].update(state='steady',blocks=None,support=0)
+        p['net']=9999
+        r={**S,'pools':[p],'asof':S['asof']+300}
+        events=tracks([S,r,{**r,'asof':S['asof']+800}])
+        self.assertEqual([e['kind'] for e in events],['alert','follow'])
+        self.assertTrue(events[1]['overlap'])
+        self.assertEqual(events[1]['earlier']['asof'],S['asof'])
+    def test_missing_pool_does_not_retract(self):
+        from publish import tracks
+        self.assertEqual(len(tracks([S,{**S,'pools':[],'asof':S['asof']+900}])),1)
+
 if __name__=='__main__': unittest.main()
