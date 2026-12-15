@@ -1,0 +1,35 @@
+name: Newsroom integration
+description: Request a custom flow check for a publication, research desk or analytics team.
+title: "Desk request · "
+body:
+  - type: markdown
+    attributes:
+      value: "This is a public, nonbinding inquiry. Please leave out personal details, keys, customer information and private datasets. Use public examples only."
+  - type: textarea
+    id: need
+    attributes:
+      label: What claim are you trying to check?
+      description: Which publication or tool would use the result? A public example helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: output
+    attributes:
+      label: Where should the check appear?
+      options:
+        - Private installation with our own data
+        - A chart for our publication
+        - An alert in our research workflow
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: fit
+    attributes:
+      label: Would your team consider a paid custom implementation?
+      options:
+        - Yes, open to a quote
+        - Exploring the options
+        - Free feature request
+    validations:
+      required: true
